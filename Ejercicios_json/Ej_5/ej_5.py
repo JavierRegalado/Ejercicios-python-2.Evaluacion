@@ -13,8 +13,9 @@ datos = {
                 "nombre": "Luis",
                 "direccion": {"ciudad": "Sevilla", "codigo_postal": "41002"}
             }
-    ]
-}
+        ]
+    }
+
 
 
 print(f"{datos['empleados'][0]['nombre']} vive en {datos['empleados'][0]['direccion']['ciudad']}.")
