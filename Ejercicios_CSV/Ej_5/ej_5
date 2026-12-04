@@ -1,0 +1,28 @@
+import csv
+
+# 1. Cargar precios.csv en un diccionario {id: precio}
+precios_por_id = {}
+with open("precios.csv", mode="r", encoding="utf-8", newline="") as f_precios:
+  lector_precios = csv.DictReader(f_precios)
+  for fila in lector_precios:
+    precios_por_id[fila["id"].strip()] = fila["precio"].strip()
+
+# 2. Leer productos2.csv, cruzar con el diccionario y escribir catalogo.csv
+with (
+    open(
+        "productos2.csv", mode="r", encoding="utf-8", newline=""
+    ) as f_productos,
+    open("catalogo.csv", mode="w", encoding="utf-8", newline="") as f_salida,
+):
+  lector_productos = csv.DictReader(f_productos)
+  escritor = csv.DictWriter(f_salida, fieldnames=["id", "nombre", "precio"])
+
+  escritor.writeheader()
+
+  for fila in lector_productos:
+    id_prod = fila["id"].strip()
+    nombre = fila["nombre"].strip()
+    # Buscar el precio; si no existe, dejar cadena vacía (o "N/A")
+    precio = precios_por_id.get(id_prod, "")
+
+    escritor.writerow({"id": id_prod, "nombre": nombre, "precio": precio})
