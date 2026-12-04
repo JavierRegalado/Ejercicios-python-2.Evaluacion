@@ -1,0 +1,14 @@
+[
+    {
+        "nombre": "Laptop",
+        "precio": 825.0000000000001
+    },
+    {
+        "nombre": "Mouse",
+        "precio": 27.500000000000004
+    },
+    {
+        "nombre": "Monitor",
+        "precio": 165.0
+    }
+]
