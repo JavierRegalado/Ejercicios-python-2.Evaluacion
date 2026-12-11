@@ -7,5 +7,10 @@ res= requests.get(url)
 if res.status_code == 200:
     datos = res.json()
 
-with open("pikachu.json", "w") as archivo:
-    json.dump(datos, archivo, indent=4)
+nombre = datos["name"]
+altura = datos["height"]
+tipo = datos["types"][0]["type"]["name"]
+
+print(f"Nombre: {nombre}")
+print(f"Altura: {altura}")
+print(f"Tipo: {tipo}")
